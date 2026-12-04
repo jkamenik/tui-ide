@@ -25,7 +25,7 @@ flowchart TB
         Shell["zsh + oh-my-zsh"]
         Mux["herdr"]
         Edit["Neovim"]
-        Tools["mosh, git, git-lfs, gh, ansible, devcontainer, opencode, claude-code, ripgrep, lazygit, terraform, go-task, k9s, helm, gcloud"]
+        Tools["mosh, git, git-lfs, gh, ansible, devcontainer, opencode, claude-code, ripgrep, lazygit, terraform, go-task, k9s, helm, awscli, gcloud"]
     end
 
     subgraph Remote["Always-on host - automations repo"]
