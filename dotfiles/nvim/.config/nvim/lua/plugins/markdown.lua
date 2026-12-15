@@ -10,19 +10,6 @@ vim.api.nvim_create_autocmd("FileType", {
 
 local spec = {
   {
-    "nvim-treesitter/nvim-treesitter",
-    build = ":TSInstall markdown markdown_inline",
-    config = function()
-      require("nvim-treesitter").setup()
-      vim.api.nvim_create_autocmd("FileType", {
-        pattern = { "markdown" },
-        callback = function()
-          vim.treesitter.start()
-        end,
-      })
-    end,
-  },
-  {
     "MeanderingProgrammer/render-markdown.nvim",
     ft = "markdown",
     dependencies = {

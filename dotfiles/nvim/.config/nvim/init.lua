@@ -20,4 +20,6 @@ require("lazy").setup({
   },
   install = { colorscheme = { "warm-burnout-dark" } },
   checker = { enabled = false },
+  -- No plugin here needs luarocks; skip hererocks and its checkhealth errors.
+  rocks = { enabled = false },
 })
