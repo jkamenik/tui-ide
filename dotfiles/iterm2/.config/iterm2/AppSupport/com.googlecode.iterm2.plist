@@ -1189,6 +1189,8 @@
 			<false/>
 			<key>Shortcut</key>
 			<string></string>
+			<key>Show Rich Tab Content</key>
+			<true/>
 			<key>Silence Bell</key>
 			<false/>
 			<key>Sync Title</key>
@@ -1274,6 +1276,8 @@
 	<false/>
 	<key>SshIntegrationForURLs</key>
 	<true/>
+	<key>TabViewType</key>
+	<integer>2</integer>
 	<key>TmuxSyncClipboard</key>
 	<true/>
 	<key>ToolbeltTools</key>
