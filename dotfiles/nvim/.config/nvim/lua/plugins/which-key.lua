@@ -6,7 +6,7 @@ local spec = {
   { "<leader>ad", desc = "Deny Claude diff" },
   { "<leader>af", desc = "Focus Claude pane" },
   { "<leader>as", desc = "Send selection to Claude", mode = "v" },
-  { "<leader>e", desc = "Toggle file tree" },
+  { "<leader>e", desc = "Focus or toggle file tree" },
   { "<leader>f", group = "find" },
   { "<leader>fb", desc = "Find buffers" },
   { "<leader>ff", desc = "Find files" },

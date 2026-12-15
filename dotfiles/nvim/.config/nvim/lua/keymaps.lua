@@ -1,6 +1,13 @@
 local map = vim.keymap.set
 
-map("n", "<leader>e", "<cmd>Neotree toggle<cr>", { desc = "Toggle file tree" })
+-- Closed: open and focus. Open but unfocused: focus. Focused: close.
+map("n", "<leader>e", function()
+  if vim.bo.filetype == "neo-tree" then
+    vim.cmd("Neotree close")
+  else
+    vim.cmd("Neotree focus")
+  end
+end, { desc = "Focus or toggle file tree" })
 map("n", "<leader>ff", "<cmd>Telescope find_files<cr>", { desc = "Find files" })
 map("n", "<leader>p", "<cmd>Telescope commands<cr>", { desc = "Command palette" })
 map("n", "<leader>fb", "<cmd>Telescope buffers<cr>", { desc = "Find buffers" })
