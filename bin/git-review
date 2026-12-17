@@ -1,0 +1,83 @@
+#!/usr/bin/env bash
+#
+# git-review [base] [-- <git diff args>]
+#
+# Review what the current branch adds on top of its base before opening a PR:
+# the commits, a diffstat, then the full diff, all measured from the merge-base
+# (the three-dot range `base...HEAD`), so changes that landed on the base after
+# the branch was cut do not show up.
+#
+# With no argument the base defaults to the remote's default branch as reported
+# by origin/HEAD, falling back to main, then master. The remote-tracking ref is
+# preferred over the local branch, because a PR diffs against the remote and a
+# local main is often stale in a worktree. Arguments after `--` are passed to
+# `git diff` (for example `-- --stat`, `-- --name-only`, `-- path/to/dir`).
+#
+# Uncommitted changes are not part of the review; a warning is printed when
+# there are some.
+#
+# On $PATH as `git-review`, Git also exposes it as `git review [base]`.
+set -euo pipefail
+
+die() { echo "git-review: $*" >&2; exit 1; }
+
+git rev-parse --is-inside-work-tree >/dev/null 2>&1 || die "not a git repository"
+
+base=""
+if [ $# -gt 0 ] && [ "$1" != "--" ]; then
+  base="$1"
+  shift
+fi
+if [ "${1:-}" = "--" ]; then
+  shift
+fi
+diff_args=("$@")
+
+if [ -z "$base" ]; then
+  base="$(git symbolic-ref --quiet --short refs/remotes/origin/HEAD 2>/dev/null || true)"
+  base="${base#origin/}"
+fi
+if [ -z "$base" ]; then
+  for candidate in main master; do
+    if git show-ref --verify --quiet "refs/heads/$candidate" \
+      || git show-ref --verify --quiet "refs/remotes/origin/$candidate"; then
+      base="$candidate"
+      break
+    fi
+  done
+fi
+[ -n "$base" ] || die "could not determine a base branch; pass one explicitly"
+
+# Prefer the remote-tracking ref (what the PR will diff against).
+ref="$base"
+if git show-ref --verify --quiet "refs/remotes/origin/$base"; then
+  ref="origin/$base"
+fi
+git rev-parse --verify --quiet "$ref^{commit}" >/dev/null || die "unknown base: $base"
+
+branch="$(git branch --show-current)"
+[ "$branch" != "$base" ] || die "already on the base branch '$base'; nothing to review"
+
+mb="$(git merge-base "$ref" HEAD)" || die "no common ancestor with $ref"
+count="$(git rev-list --count "$mb..HEAD")"
+if [ "$count" -eq 0 ]; then
+  echo "git-review: no commits on ${branch:-HEAD} beyond $ref"
+  exit 0
+fi
+
+if ! git diff --quiet || ! git diff --cached --quiet; then
+  echo "warning: uncommitted changes are not included in this review" >&2
+fi
+
+behind="$(git rev-list --count "HEAD..$ref")"
+
+# Summary goes straight to the terminal; only the diff itself uses the pager.
+echo "Reviewing ${branch:-HEAD} against $ref (merge-base ${mb:0:9}), $count commit(s)"
+[ "$behind" -eq 0 ] || echo "note: $ref is $behind commit(s) ahead of this branch"
+echo
+git --no-pager log --reverse --format='%C(yellow)%h%C(reset) %s %C(dim)(%an, %ar)%C(reset)' "$mb..HEAD"
+echo
+git --no-pager diff --stat "$ref...HEAD"
+echo
+
+exec git diff "${diff_args[@]+"${diff_args[@]}"}" "$ref...HEAD"

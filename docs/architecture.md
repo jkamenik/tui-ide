@@ -105,6 +105,8 @@ flowchart TB
   `git-cleanup` brings a checkout in sync with
   the remote, prunes clean merged/gone worktrees and their Herdr workspaces, and
   deletes stale local branches ([ADR-0038](adr/0038-remove-merged-worktrees-in-git-cleanup.md)).
+  `git-review` shows a branch's commits, diffstat, and diff against its base from
+  the merge-base, before a PR is opened ([ADR-0050](adr/0050-review-a-branch-with-git-review.md)).
   `mac-vps` toggles this Mac between laptop and VPS modes — never-sleep power
   settings, with Remote Login checked but never toggled, and the manual
   System Settings path reported when it is off — so it stays reachable over
@@ -258,3 +260,4 @@ record that replaced them.
 | [0041](adr/0041-toggle-laptop-and-vps-modes-with-mac-vps.md) | Toggle laptop and VPS modes with `mac-vps` | Superseded by [0042](adr/0042-check-remote-login-in-mac-vps.md) |
 | [0042](adr/0042-check-remote-login-in-mac-vps.md) | Check Remote Login in `mac-vps` instead of toggling it | Accepted |
 | [0043](adr/0043-ensure-herdr-integration-and-caffeinate-claude.md) | Ensure Herdr integration and caffeinate Claude Code on macOS | Accepted |
+| [0050](adr/0050-review-a-branch-with-git-review.md) | Review a branch against its base with `git-review` | Accepted |

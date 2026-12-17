@@ -94,6 +94,7 @@ claude --version
 opencode --version       # 2.x (ADR-0032)
 test -x bin/git-cleanup  # repo helper script (ADR-0033)
 test -x bin/git-workspace # worktree helper script (ADR-0040)
+test -x bin/git-review   # branch review script (ADR-0050)
 test -x bin/check-models   # model testing script (ADR-0037)
 test -x bin/mac-vps      # laptop/VPS toggle script (ADR-0042)
 test -L ~/.config/opencode/plugins/herdr-worktree-open.js  # stowed plugin (ADR-0036)

@@ -64,3 +64,4 @@ See [Architecture](../architecture.md) for the compiled current state.
 
 Each ADR uses: Status, Context, Decision, Consequences (Positive, Negative,
 Neutral), and See Also. Keep them short and in active voice.
+| [0050](0050-review-a-branch-with-git-review.md) | Review a branch against its base with `git-review` | Accepted | 2026-12-17 |

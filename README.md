@@ -258,6 +258,14 @@ only when it is missing (backing the file up first). To do it by hand, add
   `git cleanup [branch]`. Based on the "Cleanup to a given branch" tip at
   <https://kameniksolutions.com/resources/git-tips-and-tricks/#cleanup-to-a-given-branch>.
 
+- `git-review [base] [-- <git diff args>]` — review what the current branch adds
+  before opening a PR: the commit list, a diffstat, then the full diff from the
+  merge-base (`base...HEAD`). `base` defaults to the remote's default branch, and
+  `origin/<base>` is preferred over a possibly stale local one. Arguments after
+  `--` go to `git diff` (`-- --stat`, `-- path/`). Read-only; works from a linked
+  worktree. Also available as `git review`
+  ([ADR-0050](docs/adr/0050-review-a-branch-with-git-review.md)).
+
 - `mac-vps [on|off|status]` — toggle this Mac between a normal laptop and a VPS
   for tailnet ssh while away. `status` (the default) reports the power settings,
   whether Remote Login is listening on `:22`, the Tailscale self entry, and the
@@ -329,6 +337,7 @@ git lfs version
 devcontainer --version
 claude --version
 test -x bin/git-cleanup          # repo helper script (ADR-0033)
+test -x bin/git-review           # branch review script (ADR-0050)
 test -x bin/mac-vps              # laptop/VPS toggle script (ADR-0042)
 test -L ~/.config/opencode/plugins/herdr-worktree-open.js   # herdr worktree plugin (ADR-0036)
 [[ "${OSTYPE}" != darwin* ]] || zsh -ic 'whence -w opencode' | grep -q 'opencode: function'  # caffeinate wrapper, macOS only (ADR-0039)
