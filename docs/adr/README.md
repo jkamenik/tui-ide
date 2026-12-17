@@ -58,10 +58,10 @@ See [Architecture](../architecture.md) for the compiled current state.
 | [0047](0047-install-toolsmith-and-sync-its-tools-repo.md) | Install toolsmith and sync its tools repo between machines | Accepted | 2026-11-24 |
 | [0048](0048-add-kubectl-nvim.md) | Add kubectl.nvim as the in-editor Kubernetes browser | Accepted | 2026-11-24 |
 | [0049](0049-stow-global-claude-md-and-a-toolsmith-nudge-hook.md) | Stow the global Claude Code CLAUDE.md and a toolsmith nudge hook | Accepted | 2026-11-25 |
+| [0050](0050-review-a-branch-with-git-review.md) | Review a branch against its base with `git-review` | Accepted | 2026-12-17 |
 
 
 ## Format
 
 Each ADR uses: Status, Context, Decision, Consequences (Positive, Negative,
 Neutral), and See Also. Keep them short and in active voice.
-| [0050](0050-review-a-branch-with-git-review.md) | Review a branch against its base with `git-review` | Accepted | 2026-12-17 |
