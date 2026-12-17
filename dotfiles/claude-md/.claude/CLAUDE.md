@@ -1,17 +1,5 @@
 # User-level instructions
 
-## Worktrees
-
-Create git worktrees with herdr, not plain git, so they show up in herdr's workspace UI:
-
-`herdr worktree create --cwd <repo-root> --branch <name> --base origin/main --no-focus`
-
-- Check state with `herdr worktree list` (a worktree herdr has opened has an `open_workspace_id`).
-- Register an existing worktree with `herdr worktree open --path <dir> --no-focus`.
-- Remove with `herdr worktree remove`, not `git worktree remove`.
-- Run `herdr worktree create --help` first to confirm flags.
-- Fall back to `git worktree add` only if `which herdr` finds nothing.
-
 ## Helper scripts go to the toolsmith
 
 A helper is code you would run again, or real logic, that is not part of the
