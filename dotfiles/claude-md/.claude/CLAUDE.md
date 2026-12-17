@@ -29,3 +29,11 @@ write one yourself, inline or saved.
 One line, saying why, only when the code cannot. No multi-line explanations and no
 ticket or ADR history. Explanations belong in the ADR, `docs/` or the PR description.
 Before finishing a change, reread every comment you added and cut it down.
+
+Documentation comments are different: a comment that a doc generator turns into
+published docs (godoc, javadoc, helm-docs `# --`, docstrings) is documentation, not
+an in-code comment. Keep it concise, but it can be complete sentences and need not
+be terse. It still carries no ticket or ADR history.
+
+Prefer the ecosystem's doc generator over hand-written reference docs, and over
+inventing a new one.
