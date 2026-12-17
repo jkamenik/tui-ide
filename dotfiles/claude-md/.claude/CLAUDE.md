@@ -23,3 +23,9 @@ write one yourself, inline or saved.
 - A PreToolUse hook (`~/.claude/hooks/toolsmith-nudge.sh`) warns when a command
   looks like a script. It never blocks. Treat the warning as a reminder of this
   rule, not as a verdict: mission work and commit-message heredocs are fine.
+
+## Code comments are terse
+
+One line, saying why, only when the code cannot. No multi-line explanations and no
+ticket or ADR history. Explanations belong in the ADR, `docs/` or the PR description.
+Before finishing a change, reread every comment you added and cut it down.
