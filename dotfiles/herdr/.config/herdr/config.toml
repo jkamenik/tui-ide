@@ -12,3 +12,4 @@ auto_switch = false
 
 [ui]
 status_indicators = "symbols"
+prompt_new_tab_name = false
