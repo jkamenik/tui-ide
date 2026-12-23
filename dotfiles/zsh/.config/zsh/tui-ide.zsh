@@ -185,6 +185,49 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh" --no-use
 [ -s "$NVM_DIR/bash_completion" ] && . "$NVM_DIR/bash_completion"
 
+# Offer to update this toolchain when `./install.sh` has not run for a day, the
+# way oh-my-zsh offers its own update. install.sh stamps
+# ~/.local/state/tui-ide/last-install on success; an older (or missing) stamp
+# prompts once per shell, and answering `n` also resets the clock so the next
+# prompt is a day away. `y` or Enter runs `git pull --ff-only`, then
+# `./install.sh`; a failed pull skips the install. The repo is found by following
+# this file's stow link, so no machine path is tracked (convention 4). Skipped in
+# non-interactive shells. Tune with TUI_IDE_UPDATE_DAYS (default 1), or turn it
+# off with TUI_IDE_UPDATE_PROMPT=0 in ~/.zshrc.local. See ADR-0050.
+_tui_ide_zsh_file="${${(%):-%x}:A}"
+_tui_ide_update_check() {
+  [[ -o interactive && -t 0 && -t 1 ]] || return 0
+  [[ "${TUI_IDE_UPDATE_PROMPT:-1}" == 0 ]] && return 0
+  local repo="${_tui_ide_zsh_file:h:h:h:h:h}"
+  [[ -x "$repo/install.sh" && -d "$repo/.git" ]] || return 0
+
+  zmodload -F zsh/stat b:zstat 2>/dev/null && zmodload zsh/datetime 2>/dev/null || return 0
+  local stamp="${XDG_STATE_HOME:-$HOME/.local/state}/tui-ide/last-install"
+  local -a mtime
+  if [[ -e "$stamp" ]]; then
+    zstat -A mtime +mtime "$stamp" || return 0
+    (( EPOCHSECONDS - mtime[1] < ${TUI_IDE_UPDATE_DAYS:-1} * 86400 )) && return 0
+  fi
+
+  local reply
+  read -k 1 "reply?[tui-ide] ./install.sh has not run in ${TUI_IDE_UPDATE_DAYS:-1}d. Pull and run it now? [Y/n] " || return 0   # EOF is not a yes
+  [[ "$reply" == $'\n' ]] || print
+  mkdir -p "${stamp:h}"
+  if [[ "$reply" != [yY$'\n'] ]]; then
+    touch "$stamp"   # anything but yes snoozes: ask again after the interval
+    return 0
+  fi
+  if git -C "$repo" pull --ff-only; then
+    (cd "$repo" && ./install.sh) &&
+      print "[tui-ide] Updated. Run \`exec zsh\` to load the new config."
+  else
+    print -u2 "[tui-ide] git pull failed; skipped install.sh. Fix $repo and re-run."
+  fi
+}
+_tui_ide_update_check
+unfunction _tui_ide_update_check
+unset _tui_ide_zsh_file
+
 # Machine-local shell overrides. install.sh writes this repo's bin/ (git-cleanup
 # and friends) onto $PATH in ~/.zshrc.local, because the absolute repo path
 # differs per machine and must not be tracked (convention 4). Sourced last so a

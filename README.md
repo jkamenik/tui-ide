@@ -233,6 +233,9 @@ overwrites an existing one.
   `~/.config/zsh/tui-ide.zsh`); `~/.zshrc` sources it. Machine-specific values go
   in `~/.zshrc` or the `~/.zshrc.local` overlay
   ([ADR-0034](docs/adr/0034-machine-owned-zshrc-sources-tracked-config.md)).
+  A new interactive shell offers to `git pull` and run `./install.sh` when it has
+  not run in a day; `TUI_IDE_UPDATE_PROMPT=0` turns that off
+  ([ADR-0050](docs/adr/0050-offer-a-daily-update-prompt-in-zsh.md)).
 - **git:** tracked `dotfiles/git/.config/git/tui-ide.gitconfig` (stowed to
   `~/.config/git/tui-ide.gitconfig`); `~/.gitconfig` includes it, and the
   tracked file includes `~/.gitconfig.local` for identity and signing.

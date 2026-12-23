@@ -552,3 +552,8 @@ if [ ${#next[@]} -gt 0 ]; then
   echo "    Next:"
   printf '      %s\n' "${next[@]}"
 fi
+
+# Record the run so the tracked zsh config can offer an update once the stamp is
+# a day old (ADR-0050). Last, so a run that failed earlier does not count.
+mkdir -p "${XDG_STATE_HOME:-$HOME/.local/state}/tui-ide"
+touch "${XDG_STATE_HOME:-$HOME/.local/state}/tui-ide/last-install"
